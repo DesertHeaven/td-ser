@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shabanov | API</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="title__main--img">
+      <img src="papich.jpg" alt="Папич Edition">
+    </div>
+    <h1 class="title__main--h1">API Papich|Controller — Fetch vs XHR</h1>
+    <p class="title__sub--p">см. консоль</p>
+
+    <div class="two-columns">
+
+      <div class="column">
+        <h2>Fetch API</h2>
+        <button onclick="fetchGetAll()">GET: Получить все задачи</button>
+        <button onclick="fetchGetById()">GET: Получить по ID-шнику</button>
+        <button onclick="fetchCreate()">POST: Создать задачу</button>
+        <button onclick="fetchUpdate()">PATCH: Обновить задачу</button>
+        <button onclick="fetchDelete()">DELETE: Удалить задачу</button>
+      </div>
+
+      <div class="column">
+        <h2>XHR API</h2>
+        <button onclick="xhrGetAll()">GET: Получить все задачи</button>
+        <button onclick="xhrGetById()">GET: Получить по ID-шнику</button>
+        <button onclick="xhrCreate()">POST: Создать задачу</button>
+        <button onclick="xhrUpdate()">PATCH: Обновить задачу</button>
+        <button onclick="xhrDelete()">DELETE: Удалить задачу</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module"> // через модули бам бам
+    import FetchApi from './FetchApi.js';
+		import XhrApi from './XhrApi.js';
+		import ApiController from './ApiController.js';
+
+		const fetchController = new ApiController(new FetchApi());
+		const xhrController = new ApiController(new XhrApi());
+
+		// Fetch
+		window.fetchGetAll = async () => {
+			await fetchController.getAll();
+		};
+
+		window.fetchGetById = async () => {
+			await fetchController.getById(1);
+		};
+
+		window.fetchCreate = async () => {
+			const task = {
+				name: `Задача ${Date.now()}`,
+				info: "Создано через Fetch",
+				isImportant: true,
+				isCompleted: false
+			};
+			await fetchController.create(task);
+		};
+
+		window.fetchUpdate = async () => {
+			await fetchController.update(1, {
+				name: "Обновлено через Fetch",
+				isCompleted: true
+			});
+		};
+
+		window.fetchDelete = async () => {
+			await fetchController.delete(1);
+		};
+
+		// XHR
+		window.xhrGetAll = async () => {
+			await xhrController.getAll();
+		};
+
+		window.xhrGetById = async () => {
+			await xhrController.getById(1);
+		};
+
+		window.xhrCreate = async () => {
+			const task = {
+				name: `XHR Задача ${Date.now()}`,
+				info: "Создано через XHR",
+				isImportant: false,
+				isCompleted: false
+			};
+			await xhrController.create(task);
+		};
+
+		window.xhrUpdate = async () => {
+			await xhrController.update(1, {
+				name: "Обновлено через XHR",
+				isImportant: true
+			});
+		};
+
+		window.xhrDelete = async () => {
+			await xhrController.delete(1);
+		};
+  </script>
+</body>
+</html>
